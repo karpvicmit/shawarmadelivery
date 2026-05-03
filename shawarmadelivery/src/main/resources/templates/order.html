@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{order.title}">Order</title>
+</head>
+<body>
+    <div>
+        <a href="?lang=en">EN</a> | <a href="?lang=ru">RU</a>
+    </div>
+    <h1 th:text="#{order.order_confirmation}">Order confirmation</h1>
+    <h2 th:text="#{order.your_order}">Order</h2>
+    <table>
+        <thead>
+            <tr>
+                <th th:text="#{order.name}">Name</th>
+                <th th:text="#{order.price}">Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="menuItem : ${sessionInfoService.cart}">
+                <td th:text="${menuItem.name}"></td>
+                <td th:text="${menuItem.price} + ' UAH'"></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="total">
+        <span th:text="#{order.total} + ': '"></span>
+        <span th:text="${sessionInfoService.getTotalPrice()} + ' UAH'"/>
+    </div>
+    <h2 th:text="#{order.enter_delivery_data}">Please, enter date for delivery</h2>
+    <form th:action="@{/order/submit}" th:method="post" th:object="${sessionInfoService}">
+        <div>
+            <label for="username" th:text="#{order.username}">Username:</label>
+            <input type="text" id="username" th:field="*{username}"/>
+        </div>
+        <div>
+            <label for="address" th:text="#{order.address}">Address:</label>
+            <input type="text" id="address" th:field="*{address}"/>
+        </div>
+        <div>
+            <label for="phone" th:text="#{order.phone}">Tel:</label>
+            <input type="text" id="phone" th:field="*{phone}"/>
+        </div>
+        <button type="submit" th:text="#{order.submit}">Submit</button>
+    </form>
+</body>
+</html>

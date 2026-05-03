@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{register.title}">Register user</title>
+</head>
+<body>
+    <div>
+        <a href="?lang=en">EN</a> | <a href="?lang=ru">RU</a>
+    </div>
+    <h1 th:text="#{register.title}">Register</h1>
+    <form th:action="@{/users/register}" th:object="${user}" th:method="post">
+        <div>
+            <label for="name" th:text="#{register.name}">Name:</label>
+            <input type="text" id="name" th:field="*{name}" required/>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red"></span>
+        </div><br>
+        <div>
+            <label for="email" th:text="#{register.email}">Email:</label>
+            <input type="email" id="email" th:field="*{email}" required/>
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red"></span>
+        </div><br>
+        <div>
+            <label for="password" th:text="#{register.password}">Password:</label>
+            <input type="password" id="password" th:field="*{password}" required/>
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red"></span>
+        </div><br>
+        <div>
+            <label for="confirmPassword" th:text="#{register.confirmPassword}">Confirm Password:</label>
+            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" required/>
+            <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color: red"></span>
+        </div><br>
+        <div>
+            <label for="telegram" th:text="#{register.telegram}">Telegram:</label>
+            <input type="text" id="telegram" th:field="*{telegram}"/>
+        </div><br>
+        <div>
+            <label for="phone" th:text="#{register.phone}">Phone</label>
+            <input type="text" id="phone" th:field="*{phone}" required placeholder="+1234567890" title="Format: +1234567890 or 1234567890"/>
+            <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" style="color: red"></span>
+        </div><br>
+        <div>
+            <label for="address" th:text="#{register.address}">Address:</label>
+            <input type="text" id="address" th:field="*{address}" required/>
+            <span th:if="${#fields.hasErrors('address')}" th:errors="*{address}" style="color: red"></span>
+        </div><br>
+        <button type="submit" th:text="#{register.submit}">Register</button>
+        <div th:if="${#fields.hasErrors('*')}" style="color: red; margin-bottom: 20px;">
+            <p><strong>Validation errors:</strong></p>
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+    </form>
+    <p>
+        <span th:text="#{register.already_registered_question}">Already have an account?</span>
+        <a href="/users/login" th:text="#{register.login}">Login</a>
+    </p>
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+</body>
+</html>

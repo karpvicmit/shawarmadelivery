@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h1>New Orders</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Date & Time</th>
+                <th>Customer Name</th>
+                <th>Customer Address</th>
+                <th>Customer Phone</th>
+                <th>Customer Telegram</th>
+                <th>Menu Items</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody th:each="order : ${newOrders}">
+            <td th:text="${order.dateTime}"></td>
+            <td th:text="${order.user.name}"></td>
+            <td th:text="${order.user.address}"></td>
+            <td th:text="${order.user.phone}"></td>
+            <td th:text="${order.user.telegram}"></td>
+            <td>
+                <ul>
+                    <li th:each="item : ${order.items}" th:text="${item.name}"></li>
+                </ul>
+            </td>
+            <td th:text="${order.totalPrice}"></td>
+            <td th:text="#{${order.status.messageKey}}"></td>
+            <td>
+                <form th:action="@{/admin/orders/update/{id}(id=${order.id})}" th:method="post">                    <select name="statusId">
+                        <option th:each="status : ${orderStatuses}"
+                                th:text="${status.name}"
+                                th:value="${status.id}"
+                        ></option>
+                    </select>
+                    <button type="submit">Update status</button>
+                </form>
+
+            </td>
+        </tbody>
+    </table>
+    <hr>
+    <form th:action="@{/admin/orders/filter}" th:method="get">
+        <label for="statusFilter">Filter By Status</label>
+        <select name="statusId" id="statusFilter">
+            <option th:each="status : ${orderStatuses}"
+                    th:text="${status.name}"
+                    th:value="${status.id}"></option>
+        </select>
+        <button type="submit">Apply filter</button>
+    </form>
+    <table>
+        <thead>
+        <tr>
+            <th>Date & Time</th>
+            <th>Customer Name</th>
+            <th>Customer Address</th>
+            <th>Customer Phone</th>
+            <th>Customer Telegram</th>
+            <th>Menu Items</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody th:each="order : ${filterOrders}">
+        <td th:text="${order.dateTime}"></td>
+        <td th:text="${order.user.name}"></td>
+        <td th:text="${order.user.address}"></td>
+        <td th:text="${order.user.phone}"></td>
+        <td th:text="${order.user.telegram}"></td>
+        <td>
+            <ul>
+                <li th:each="item : ${order.items}" th:text="${item.name}"></li>
+            </ul>
+        </td>
+        <td th:text="${order.totalPrice}"></td>
+        <td th:text="#{${order.status.messageKey}}"></td>
+        <td>
+            <form th:action="@{/admin/orders/update/{id}(id=${order.id})}" th:method="post">
+                <select name="statusId">
+                    <option th:each="status : ${orderStatuses}"
+                            th:text="${status.name}"
+                            th:value="${status.id}"
+                    ></option>
+                </select>
+                <button type="submit">Update status</button>
+            </form>
+
+        </td>
+        </tbody>
+    </table>
+</body>
+</html>
