@@ -1,0 +1,6 @@
+CREATE TABLE menu_sections (
+   id SERIAL PRIMARY KEY,
+   name VARCHAR(100) NOT NULL,
+   message_key VARCHAR(100) NOT NULL,
+   "order" INTEGER NOT NULL DEFAULT 0
+);
